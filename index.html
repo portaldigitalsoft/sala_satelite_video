@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>💎 CROWN FACTORY v14 | SECURITY & SUPPORT</title>
-    <!-- JSZip es fundamental para que funcione la descarga -->
+    <title>💎 CROWN FACTORY v14 | ULTIMATE SECURITY</title>
+    <!-- Librería para la descarga de archivos -->
     <script src="https://cloudflare.com"></script>
     <style>
         :root { --neon: #00ff41; --bg: #050505; }
@@ -13,7 +13,7 @@
         .group { background: #000; padding: 15px; border-radius: 5px; margin-bottom: 15px; border: 1px solid #1a1a1a; }
         label { display: block; font-size: 0.75em; color: var(--neon); margin-bottom: 8px; font-weight: bold; }
         input, select, textarea { width: 100%; background: #000; border: 1px solid #333; color: var(--neon); padding: 12px; border-radius: 3px; box-sizing: border-box; margin-bottom: 10px; outline: none; }
-        .btn-gen { background: var(--neon); color: #000; border: none; padding: 0 15px; cursor: pointer; font-weight: bold; }
+        .btn-gen { background: var(--neon); color: #000; border: none; padding: 0 15px; cursor: pointer; font-weight: bold; height: 40px; }
         .btn-zip { width: 100%; padding: 20px; background: var(--neon); color: #000; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 10px; }
         .main-view { flex-grow: 1; background: #111; display: flex; align-items: center; justify-content: center; flex-direction: column; }
         #preview-frame { width: 375px; height: 667px; border: 10px solid #333; border-radius: 20px; background: #000; }
@@ -28,45 +28,38 @@
         <label>> ID_PROYECTO / PIN_MAESTRO</label>
         <input type="text" id="proyecto" placeholder="id_sala" oninput="updateAll()">
         <div style="display:flex; gap:5px;">
-            <input type="text" id="pin" placeholder="PIN ÚNICO" oninput="updateAll()">
+            <input type="text" id="pin" placeholder="PIN MAESTRO" oninput="updateAll()">
             <button class="btn-gen" onclick="generarPin()">GEN</button>
         </div>
     </div>
 
     <div class="group">
-        <label>> DURACIÓN DE SESIÓN</label>
+        <label>> DURACIÓN / MARCA / WA</label>
         <select id="duracion" onchange="updateAll()">
             <option value="15">15 Minutos</option>
             <option value="30" selected>30 Minutos</option>
-            <option value="45">45 Minutos</option>
             <option value="60">60 Minutos</option>
         </select>
-    </div>
-
-    <div class="group">
-        <label>> DATOS DE CONTACTO</label>
         <input type="text" id="nombre" placeholder="Nombre Marca" oninput="updateAll()">
         <input type="text" id="whatsapp" placeholder="54911..." oninput="updateAll()">
-        <!-- INYECCIÓN QUIRÚRGICA: CAMPO EMAIL -->
-        <input type="email" id="email_soporte" placeholder="email@soporte.com" oninput="updateAll()">
+        <input type="email" id="email_soporte" placeholder="soporte@correo.com" oninput="updateAll()">
     </div>
 
     <div class="group">
         <label>> ID SALA JITSI / INFO</label>
-        <input type="text" id="video_ext" placeholder="ID_Unico_Jitsi" oninput="updateAll()">
-        <textarea id="texto_libre" rows="3" placeholder="Información adicional..." oninput="updateAll()"></textarea>
+        <input type="text" id="video_ext" placeholder="ID_Unico_Privado" oninput="updateAll()">
+        <textarea id="texto_libre" rows="2" placeholder="Información para el cliente..." oninput="updateAll()"></textarea>
     </div>
 
-    <button class="btn-zip" onclick="descargarPack()">📦 GENERAR SATÉLITE SEGURO</button>
+    <button class="btn-zip" onclick="descargarPack()">📦 GENERAR SATÉLITE COMPLETO</button>
 </div>
 
 <div class="main-view">
-    <div style="margin-bottom:10px; color:#555; font-size:10px;">VISTA PREVIA (MODO SMARTPHONE)</div>
+    <div style="margin-bottom:10px; color:#555; font-size:10px;">VISTA PREVIA DE CONTROL</div>
     <iframe id="preview-frame"></iframe>
 </div>
 
 <script>
-    // Se añade 'email_soporte' y 'texto_libre' al ADN del código
     const fields = ['proyecto', 'pin', 'nombre', 'whatsapp', 'duracion', 'video_ext', 'email_soporte', 'texto_libre'];
     
     window.generarPin = () => {
@@ -77,7 +70,6 @@
     window.updateAll = () => {
         const d = {};
         fields.forEach(f => d[f] = document.getElementById(f).value);
-        // Vista previa rápida
         document.getElementById('preview-frame').srcdoc = `<body style="background:#000;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;text-align:center;"><div><h2 style="color:#FFA000">${d.nombre || 'MARCA'}</h2><p style="font-size:12px;opacity:0.6;">Soporte: ${d.email_soporte || 'No definido'}</p></div></body>`;
     };
 
@@ -85,20 +77,18 @@
         const zip = new JSZip();
         const d = {}; 
         fields.forEach(f => d[f] = document.getElementById(f).value);
-        
-        // Backup para GitHub
         zip.file("RESPALDO_OPERADOR.json", JSON.stringify(d, null, 2));
 
         const indexHtml = `
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${d.nombre}</title>
     <style>
         body { margin:0; background:#000; color:#fff; font-family:sans-serif; overflow:hidden; }
         .card { width:85%; max-width:400px; padding:30px; border-radius:25px; border:1px solid #FFA000; text-align:center; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:#0a0a0a; box-shadow: 0 0 40px #FFA00022; }
-        .btn { display:block; padding:18px; border-radius:12px; font-weight:bold; text-decoration:none; margin-top:15px; cursor:pointer; background:#FFA000; color:#000; }
+        .btn { display:block; padding:18px; border-radius:12px; font-weight:bold; text-decoration:none; margin-top:15px; cursor:pointer; background:#FFA000; color:#000; transition: 0.3s; }
         input { width:100%; padding:15px; text-align:center; margin-top:10px; border:1px solid #333; background:#000; color:#fff; border-radius:10px; font-size:18px; }
         #timer-bar { display:none; position:fixed; top:0; left:0; width:100%; background:#111; border-bottom:2px solid #FFA000; padding:12px; z-index:2000; text-align:center; }
         #video-room { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000; z-index:1000; }
@@ -108,16 +98,16 @@
 </head>
 <body>
     <div id="ui-init" class="card">
-        <h1 id="brand-name" onclick="logicaOculta()">${d.nombre}</h1>
-        <p style="color:#aaa; font-size:13px;">${d.texto_libre || 'Sala Segura de Alta Privacidad'}</p>
-        <input type="text" id="pin-in" placeholder="PIN DE ACCESO" oninput="valPin(this)">
-        <div id="btn-join" class="btn" style="opacity:0.2; pointer-events:none;" onclick="openRoom()">INGRESAR A LA CONSULTA</div>
-        <a href="mailto:${d.email_soporte}" style="color:#555; font-size:10px; display:block; margin-top:20px; text-decoration:none;">Soporte Técnico / Reclamos</a>
+        <h1 id="brand-name" onclick="logicaAdmin()">${d.nombre}</h1>
+        <p style="color:#aaa; font-size:13px;">\${"${d.texto_libre}" || 'Sala Privada de Videoconsulta'}</p>
+        <input type="text" id="pin-in" placeholder="INGRESAR PIN" oninput="valPin(this)">
+        <div id="btn-join" class="btn" style="opacity:0.2; pointer-events:none;" onclick="openRoom()">INGRESAR A SESIÓN</div>
+        <a href="mailto:${d.email_soporte}" style="color:#555; font-size:10px; display:block; margin-top:20px; text-decoration:none;">Sugerencias y Reclamos</a>
     </div>
 
     <div id="timer-bar">
         <div id="clock" style="font-size:24px; color:#00ff41; font-family:monospace; font-weight:bold;">00:00</div>
-        <div style="font-size:9px; color:#888;">BLOQUEO PRIVADO AUTOMÁTICO ACTIVO</div>
+        <div style="font-size:9px; color:#888;">LOBBY Y PRIVACIDAD ACTIVADOS</div>
     </div>
 
     <div id="video-room">
@@ -127,36 +117,57 @@
     <script>
         let timeLeft = ${parseInt(d.duracion) * 60};
         let clics = 0;
+        let timerId = null;
 
-        function logicaOculta() {
+        function logicaAdmin() {
             clics++;
             if(clics === 5) {
-                if(prompt("ADMIN_PIN:") === "${d.pin}") { alert("MODO ADMIN: TIEMPO RESTANTE " + Math.floor(timeLeft/60) + " MIN"); }
+                if(prompt("ADMIN_MASTER_PIN:") === "${d.pin}") {
+                    let hoy = new Date().getDate();
+                    let llaveHoy = "${d.pin}" + hoy;
+                    let op = prompt("1. Ver PIN para hoy\\n2. BOTÓN DE PÁNICO (Cerrar ya)\\nEscriba 1 o 2:");
+                    if(op === "1") alert("PIN PARA EL VISITANTE HOY: " + llaveHoy);
+                    if(op === "2") { timeLeft = 0; tick(); }
+                }
                 clics = 0;
             }
             setTimeout(() => { clics = 0; }, 2000);
         }
 
         function valPin(i) {
-            const b = document.getElementById('btn-join');
-            if(i.value.toUpperCase() === "${d.pin}") { b.style.opacity="1"; b.style.pointerEvents="auto"; }
+            const btn = document.getElementById('btn-join');
+            const hoy = new Date().getDate();
+            const llaveValida = "${d.pin}" + hoy;
+            if(i.value.toUpperCase() === "${d.pin}" || i.value.toUpperCase() === llaveValida) {
+                btn.style.opacity="1"; btn.style.pointerEvents="auto";
+            } else {
+                btn.style.opacity="0.2"; btn.style.pointerEvents="none";
+            }
         }
 
         function openRoom() {
             document.getElementById('ui-init').style.display = 'none';
             document.getElementById('timer-bar').style.display = 'block';
             document.getElementById('video-room').style.display = 'block';
-            const roomConfig = "#config.prejoinPageEnabled=false&config.lobby.enabled=true";
-            document.getElementById('jitsi').src = "https://jit.si{d.video_ext}" + roomConfig;
-            setInterval(tick, 1000);
+            const config = "#config.prejoinPageEnabled=false&config.lobby.enabled=true";
+            document.getElementById('jitsi').src = "https://jit.si{d.video_ext}" + config;
+            timerId = setInterval(tick, 1000);
         }
 
         function tick() {
-            if(timeLeft <= 0) { location.reload(); return; }
+            if(timeLeft <= 0) { 
+                clearInterval(timerId);
+                alert("TIEMPO FINALIZADO - SALA CERRADA");
+                location.reload(); 
+                return; 
+            }
             timeLeft--;
             let m = Math.floor(timeLeft/60), s = timeLeft%60;
             document.getElementById('clock').innerText = \`\${m.toString().padStart(2,'0')}:\${s.toString().padStart(2,'0')}\`;
-            if(timeLeft === 300) { document.getElementById('timer-bar').classList.add('alert-5'); }
+            if(timeLeft === 300) { 
+                document.getElementById('timer-bar').classList.add('alert-5');
+                const a = new AudioContext(); const o = a.createOscillator(); o.connect(a.destination); o.start(); o.stop(a.currentTime+0.2);
+            }
         }
     <\/script>
 </body>
@@ -172,12 +183,12 @@
 
     window.onload = () => {
         fields.forEach(f => {
-            const val = localStorage.getItem('c_v14_' + f);
-            if(val) document.getElementById(f).value = val;
+            const v = localStorage.getItem('v14_master_' + f);
+            if(v) document.getElementById(f).value = v;
         });
         updateAll();
     };
 </script>
 </body>
-        </html>
+    </html>
     
