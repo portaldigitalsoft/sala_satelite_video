@@ -3,88 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONSOLA CONSTRUCTORA - SSV</title>
+    <title>CONSOLA V3.1 - FULL ESCALABLE</title>
     <style>
-        body { background-color: #0c0c0c; color: #e0e0e0; font-family: sans-serif; padding: 15px; }
-        h1 { color: #ffd700; text-align: center; font-size: 1.4rem; text-transform: uppercase; }
-        .bloque { background: #1a1a1a; padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #ffd700; }
-        label { display: block; margin-top: 8px; font-weight: bold; color: #ffd700; font-size: 0.85rem; }
-        input, textarea { width: 100%; padding: 10px; margin-top: 5px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; box-sizing: border-box; }
-        .btn-generar { background: #ffd700; color: black; border: none; padding: 18px; width: 100%; font-weight: bold; border-radius: 5px; margin-top: 10px; font-size: 1rem; cursor: pointer; }
-        pre { background: #000; padding: 15px; border: 1px solid #ffd700; font-size: 0.8rem; overflow-x: auto; color: #00ff88; border-radius: 5px; }
+        body { background-color: #0c0c0c; color: #e0e0e0; font-family: sans-serif; padding: 15px; margin: 0; }
+        h1 { color: #ffd700; text-align: center; font-size: 1.2rem; text-transform: uppercase; border-bottom: 2px solid #ffd700; padding: 15px 0; margin: 0; }
+        .bloque { background: #1a1a1a; padding: 15px; border-radius: 10px; margin: 15px 0; border-left: 4px solid #ffd700; }
+        label { display: block; margin-top: 8px; font-weight: bold; color: #ffd700; font-size: 0.8rem; }
+        input, textarea { width: 100%; padding: 12px; margin-top: 5px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; box-sizing: border-box; }
+        .btn-file { background: #333; color: #ffd700; border: 1px solid #ffd700; padding: 12px; width: 100%; border-radius: 5px; text-align: center; font-size: 0.8rem; display: block; margin-top: 5px; font-weight: bold; }
+        .info-peso { font-size: 0.7rem; margin-top: 5px; font-weight: bold; }
+        .peso-ok { color: #00ff88; }
+        .peso-alerta { color: #ff4444; }
+        .preview { height: 60px; margin-top: 10px; border-radius: 5px; display: none; border: 1px solid #444; }
+        
+        /* TRAMOS */
+        .tramo-card { background: #252525; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #333; position: relative; }
+        .btn-remove { position: absolute; top: 5px; right: 5px; color: #ff4444; background: none; border: none; font-weight: bold; padding: 5px; }
+        .row { display: flex; gap: 8px; margin-bottom: 5px; }
+        .row input { flex: 1; font-size: 0.8rem; }
+        .btn-plus { background: #238636; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; margin-top: 10px; }
+        
+        .btn-generar { background: #ffd700; color: black; border: none; padding: 20px; width: 100%; font-weight: bold; border-radius: 5px; margin-top: 20px; font-size: 1rem; }
+        pre { background: #000; padding: 15px; border: 1px solid #ffd700; font-size: 0.7rem; overflow-x: auto; color: #00ff88; border-radius: 5px; white-space: pre-wrap; word-break: break-all; margin-top: 15px; }
+        input[type="file"] { display: none; }
     </style>
 </head>
 <body>
 
-    <h1>🚀 Consola de Fabricación</h1>
+    <h1>🚀 Constructor Satelital V3.1</h1>
 
     <div class="bloque">
-        <label>Identidad Visual y Contenido</label>
-        <input type="text" id="nombre" placeholder="Nombre de la Marca">
-        <input type="color" id="color" value="#ffd700" style="height: 40px;">
-        <input type="text" id="logo" placeholder="URL del Logo (1x1)">
-        <input type="text" id="banner" placeholder="URL del Banner (Horizontal)">
-        <textarea id="bio" maxlength="200" placeholder="Descripción: Horarios y días de atención (Máx 200 car.)" rows="3"></textarea>
+        <label>Identidad Visual (Base64)</label>
+        <label for="file-logo" class="btn-file">📸 LOGO PERFIL</label>
+        <input type="file" id="file-logo" accept="image/*" onchange="procesarImg(this, 'prev-logo', 'data-logo', 'p-logo')">
+        <div id="p-logo" class="info-peso"></div>
+        <img id="prev-logo" class="preview">
+        <input type="hidden" id="data-logo">
+
+        <label for="file-banner" class="btn-file" style="margin-top:15px;">🖼️ BANNER FONDO</label>
+        <input type="file" id="file-banner" accept="image/*" onchange="procesarImg(this, 'prev-banner', 'data-banner', 'p-banner')">
+        <div id="p-banner" class="info-peso"></div>
+        <img id="prev-banner" class="preview">
+        <input type="hidden" id="data-banner">
     </div>
 
     <div class="bloque">
-        <label>Estrategia y Acceso Oculto</label>
-        <input type="number" id="tanque" placeholder="Tanque de Tiempo Diario (Minutos)">
-        <input type="text" id="idSala" placeholder="ID de la Sala (Jitsi)">
-        <input type="text" id="pin" placeholder="PIN de Seguridad (4 dígitos)">
-        <input type="text" id="wa_dueno" placeholder="WhatsApp Dueño (54...)">
-        <input type="text" id="wa_colab" placeholder="WhatsApp Colaborador (54...)">
+        <label>Textos y Marca</label>
+        <input type="text" id="nombre" placeholder="Nombre del Profesional">
+        <input type="color" id="color" value="#ffd700" style="height:45px;">
+        <textarea id="bio" placeholder="Bio y especialidad..." rows="2"></textarea>
     </div>
 
     <div class="bloque">
-        <label>Pagos Nacionales (Mercado Pago)</label>
-        <input type="text" id="t1" placeholder="Link 15 min">
-        <input type="text" id="t2" placeholder="Link 30 min">
-        <input type="text" id="t3" placeholder="Link 60 min">
+        <label>Logística</label>
+        <div class="row">
+            <input type="number" id="tanque" placeholder="Minutos Tanque">
+            <input type="text" id="pin" placeholder="PIN Dueño">
+        </div>
+        <input type="text" id="idSala" placeholder="ID de Jitsi (Ej: sala-marcos-123)">
+        <input type="text" id="wa_colab" placeholder="WhatsApp Colab (549...)">
     </div>
 
     <div class="bloque">
-        <label>Pagos Internacionales (Opcional)</label>
-        <input type="text" id="paypal" placeholder="Link PayPal.me">
-        <input type="text" id="gpay" placeholder="Link Google Pay">
-        <input type="text" id="stripe" placeholder="Link Stripe">
+        <label>Productos y Tramos</label>
+        <div id="lista-tramos"></div>
+        <button class="btn-plus" onclick="addTramo()">➕ AÑADIR PRODUCTO</button>
     </div>
 
-    <button class="btn-generar" onclick="generarJSON()">GENERAR ADN PARA GITHUB</button>
+    <button class="btn-generar" onclick="generar()">GENERAR ADN FINAL</button>
 
-    <div id="resultado" style="display:none; margin-top: 20px;">
-        <label style="color: #00ff88;">✓ ADN Generado. Copiá esto en config.json:</label>
-        <pre id="codigo-json"></pre>
+    <div id="res" style="display:none; padding-bottom: 40px;">
+        <pre id="json-output"></pre>
     </div>
 
     <script>
-        function generarJSON() {
-            const config = {
+        function procesarImg(input, prev, hide, peso) {
+            const file = input.files[0];
+            const reader = new FileReader();
+            if (file) {
+                const kb = (file.size/1024).toFixed(1);
+                const info = document.getElementById(peso);
+                info.innerHTML = kb > 400 ? `⚠️ ${kb}KB (Pesado)` : `✅ ${kb}KB (OK)`;
+                info.className = kb > 400 ? "info-peso peso-alerta" : "info-peso peso-ok";
+                reader.onloadend = () => {
+                    document.getElementById(prev).src = reader.result;
+                    document.getElementById(prev).style.display = "block";
+                    document.getElementById(hide).value = reader.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addTramo(d = {}) {
+            const container = document.getElementById('lista-tramos');
+            const div = document.createElement('div');
+            div.className = 'tramo-card';
+            div.innerHTML = `
+                <button class="btn-remove" onclick="this.parentElement.remove()">X</button>
+                <div class="row">
+                    <input type="number" class="t-min" placeholder="Minutos" value="${d.min||''}">
+                    <input type="text" class="t-pre" placeholder="Precio $" value="${d.precio||''}">
+                </div>
+                <input type="text" class="t-mp" placeholder="Link Mercado Pago" value="${d.mp||''}">
+            `;
+            container.appendChild(div);
+        }
+
+        function generar() {
+            const tramos = Array.from(document.querySelectorAll('.tramo-card')).map(t => ({
+                min: t.querySelector('.t-min').value,
+                precio: t.querySelector('.t-pre').value,
+                mp: t.querySelector('.t-mp').value,
+                gpay: "", paypal: "", stripe: ""
+            }));
+
+            const data = {
                 nombreMarca: document.getElementById('nombre').value,
                 colorMarca: document.getElementById('color').value,
-                logoUrl: document.getElementById('logo').value,
-                bannerUrl: document.getElementById('banner').value,
+                logoUrl: document.getElementById('data-logo').value,
+                bannerUrl: document.getElementById('data-banner').value,
                 bioTexto: document.getElementById('bio').value,
                 tanqueMinutos: parseInt(document.getElementById('tanque').value) || 0,
                 idSala: document.getElementById('idSala').value,
                 pinSeguridad: document.getElementById('pin').value,
-                whatsappDueno: document.getElementById('wa_dueno').value,
                 whatsappColaborador: document.getElementById('wa_colab').value,
-                tramos: [
-                    { min: 15, link: document.getElementById('t1').value },
-                    { min: 30, link: document.getElementById('t2').value },
-                    { min: 60, link: document.getElementById('t3').value }
-                ],
-                pagosExtra: {
-                    paypal: document.getElementById('paypal').value,
-                    gpay: document.getElementById('gpay').value,
-                    stripe: document.getElementById('stripe').value
-                }
+                tramos: tramos
             };
-            document.getElementById('codigo-json').innerText = JSON.stringify(config, null, 2);
-            document.getElementById('resultado').style.display = 'block';
+            document.getElementById('json-output').innerText = JSON.stringify(data, null, 2);
+            document.getElementById('res').style.display = 'block';
             window.scrollTo(0, document.body.scrollHeight);
         }
+        
+        // Iniciar con un tramo vacío
+        addTramo({min: "15", precio: "2500"});
     </script>
 </body>
 </html>
